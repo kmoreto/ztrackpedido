@@ -1,0 +1,140 @@
+/* Enter your custom styles here */
+
+.summaryBox {
+	background: #f7f7f7;
+	border-radius: 8px;
+	padding: 1rem;
+	box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+
+.fieldSpacing {
+	margin-right: 2rem;
+}
+
+.qtyBox {
+	display: inline-block;
+	min-width: 10rem;
+	margin-right: 1rem;
+	padding: 0.5rem;
+}
+
+.summaryBox {
+	background: #f7f7f7;
+	border-radius: 8px;
+	padding: 1rem;
+	box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+
+/* compact table adjustments */
+.sapMListTblCell, .sapMListTblCell .sapMText, .sapMListTblCell .sapMObjectIdentifier {
+	padding-top: 0.35rem;
+	padding-bottom: 0.35rem;
+}
+
+.summaryBox.qtyBox input {
+	padding: 0.25rem;
+}
+
+/* keep popins legíveis */
+.sapMListTblRow .sapMText {
+	/* truncar apenas o conteúdo das linhas (células de dados) */
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+/* permitir que o texto do cabeçalho quebre em várias linhas para mostrar o nome completo */
+.sapMListTblHeaderCell .sapMText,
+.sapMListTblHeaderCell .sapMTitle {
+	white-space: normal;
+	overflow: visible;
+	text-overflow: clip;
+}
+/* Footer action group: inline buttons in the footer toolbar */
+.footerActionGroup {
+  display: flex;
+  flex-direction: row;
+  gap: 0.6rem;
+  align-items: center;
+}
+.footerActionGroup .sapMBtn {
+  /* let buttons size naturally, set a modest min-width for clarity */
+  min-width: 9.5rem;
+}
+/* footerActionGroup no longer used; buttons placed directly in the toolbar */
+
+/* Make sure Bar has a minimal height so buttons render tappable */
+.sapMBar {
+	min-height: 48px !important;
+}
+
+/* Slightly smaller min width for footer buttons to fit smaller viewports */
+.footerActionGroup .sapMBtn {
+	min-width: 6.4rem !important;
+}
+
+/* External footer Bar styling */
+.externalFooterBar {
+	position: fixed !important;
+	left: 0 !important;
+	right: 0 !important;
+	bottom: 0 !important;
+	z-index: 20000 !important;
+	box-shadow: 0 -2px 6px rgba(0,0,0,0.08) !important;
+	background: #fff !important;
+}
+.externalFooterBar .sapMBarRight {
+	padding-right: 1rem !important;
+}
+/* Prevent the external footer from covering page content: fixed height and reserve space on the DynamicPage */
+.externalFooterBar {
+	height: 56px !important;
+	max-height: 56px !important;
+	overflow: hidden !important;
+}
+
+/* Reserve bottom space so content (tables, lists) isn't hidden behind the external bar */
+.sapFDynamicPage {
+	padding-bottom: 72px !important; /* slightly larger than the bar height */
+	box-sizing: border-box !important;
+}
+.detailHeader {
+	background: #fff;
+	border: 1px solid #d9e0e7;
+	box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+	padding: 1.25rem 1.5rem;
+	box-sizing: border-box;
+	gap: 1rem;
+}
+
+.detailHeaderMain {
+	min-width: 18rem;
+	max-width: 60%;
+}
+
+.detailHeaderTitle {
+	font-size: 1.25rem;
+	line-height: 1.5rem;
+	margin-bottom: 0.25rem;
+}
+
+.detailHeaderIntro {
+	color: #223548;
+}
+
+.detailHeaderStatus {
+	min-width: 14rem;
+	text-align: right;
+	padding-top: 0.25rem;
+}
+
+.detailHeaderStatus .sapMObjectAttributeDiv {
+	justify-content: flex-end;
+}
+
+.detailStatusText .sapMObjStatusText {
+	font-size: 1.125rem;
+	font-weight: 700;
+	line-height: 1.5rem;
+	white-space: nowrap;
+}

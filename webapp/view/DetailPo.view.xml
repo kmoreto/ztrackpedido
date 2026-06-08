@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mvc:View
+  controllerName="trackpedido.controller.DetailPo"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+  class="noLeftScroll">
+
+  <Page title="Detalhe PO - Itens">
+    <content>
+      <Table id="tblPoItems" inset="false" width="100%" items="{ path: 'detail>/subsequentes' }">
+        <headerToolbar>
+          <Toolbar>
+            <Title text="Itens do Pedido (PO)"/>
+            <ToolbarSpacer/>
+            <Label text="A Distribuir"/>
+            <Input id="inpPoQtdDistribuir" value="{detail>/qtdDistribuir}" type="Number" width="8rem" />
+            <Button text="Distribuir" type="Accept" press=".onDistribuirPo"/>
+            <ToolbarSpacer/>
+            <Button text="Voltar" icon="sap-icon://nav-back" press=".onNavBack"/>
+          </Toolbar>
+        </headerToolbar>
+        <columns>
+          <Column><Text text="Produto"/></Column>
+          <Column hAlign="End"><Text text="Qtd Pedida"/></Column>
+          <Column hAlign="End"><Text text="Qtd Distribuída"/></Column>
+          <Column hAlign="End"><Text text="Demanda (15d)"/></Column>
+          <Column hAlign="End"><Text text="Estoque"/></Column>
+        </columns>
+        <items>
+          <ColumnListItem type="Active" press=".onItemPress">
+            <VBox>
+              <ObjectIdentifier title="{detail>pedidoId}" text="{= ${detail>produtoName} ? ${detail>produtoName} : ${detail>descricao} }" />
+            </VBox>
+            <Text text="{path: 'detail>qtd', formatter: '.fmtNumber'}" />
+            <Input value="{detail>qtdDistribuida}" type="Number" width="6rem" />
+            <Text text="{detail>demanda15}" />
+            <Text text="{detail>estoque}" />
+          </ColumnListItem>
+        </items>
+      </Table>
+    </content>
+  </Page>
+</mvc:View>

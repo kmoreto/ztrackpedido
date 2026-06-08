@@ -1,0 +1,74 @@
+{
+  "_version": "1.54.0",
+  "sap.app": {
+    "id": "trackpedido",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "title": "Track Pedido",
+    "dataSources": {
+      "local": { "type": "JSON", "uri": "localService/mockdata.json" }
+    },
+    "crossNavigation": {
+      "inbounds": {
+        "trackpedido-display": {
+          "semanticObject": "trackpedido",
+          "action": "display",
+          "title": "Track Pedido",
+          "signature": {
+            "parameters": {
+              "PedidoId": { "required": false }
+            }
+          }
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "deviceTypes": { "desktop": true, "tablet": true, "phone": true },
+    "fullWidth": true
+  },
+  "sap.ui5": {
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "rootView": {
+      "viewName": "trackpedido.view.App",
+      "type": "XML",
+      "async": true,
+      "id": "app"
+    },
+    "dependencies": {
+      "minUI5Version": "1.120.0",
+      "libs": { "sap.m": {}, "sap.f": {}, "sap.ui.layout": {}, "sap.viz": {} }
+    },
+    "models": {
+      "": { "type": "sap.ui.model.json.JSONModel", "dataSource": "local" },
+      "i18n": { "type": "sap.ui.model.resource.ResourceModel", "settings": { "bundleName": "trackpedido.i18n.i18n" } }
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "viewPath": "trackpedido.view",
+        "controlId": "app",
+        "controlAggregation": "pages",
+        "async": true,
+        "viewType": "XML"
+      },
+      "routes": [
+        { "pattern": "", "name": "List", "target": "List" },
+        { "pattern": "detail/{PedidoId}", "name": "Detail", "target": "Detail" },
+        { "pattern": "detailPo/{PedidoId}", "name": "DetailPo", "target": "DetailPo" }
+      ],
+      "targets": {
+        "List": { "viewName": "List", "viewLevel": 1 },
+        "Detail": { "viewName": "Detail", "viewLevel": 2 },
+        "DetailPo": { "viewName": "DetailPo", "viewLevel": 3 }
+      }
+    }
+  }
+}

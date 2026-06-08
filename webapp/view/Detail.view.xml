@@ -1,0 +1,188 @@
+﻿<mvc:View
+  controllerName="trackpedido.controller.Detail"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:core="sap.ui.core"
+  xmlns:viz="sap.viz.ui5.controls"
+  xmlns:viz.data="sap.viz.ui5.data"
+  xmlns:viz.feeds="sap.viz.ui5.controls.common.feeds">
+
+  <Page id="detailPage"
+        title="Pedido {detail>/pedidoId}"
+        showNavButton="true"
+        navButtonPress=".onNavBack"
+        class="detailPage">
+
+    <content>
+      <VBox class="sapUiMediumMargin">
+        <HBox width="100%" justifyContent="SpaceBetween" alignItems="Start" wrap="Wrap" class="detailHeader sapUiSmallMarginBottom">
+          <VBox class="detailHeaderMain">
+            <Title text="Pedido {detail>/pedidoId}" level="H2" class="detailHeaderTitle"/>
+            <Text text="{detail>/descricao}" class="detailHeaderIntro"/>
+            <ObjectAttribute title="Fornecedor" text="{detail>/fornecedor}" class="sapUiSmallMarginTop"/>
+            <ObjectAttribute title="Centro" text="{detail>/centro}"/>
+          </VBox>
+          <VBox class="detailHeaderStatus" alignItems="End">
+            <ObjectStatus text="{detail>/status}" state="{ path: 'detail>/status', formatter: '.fmtStatusState' }" class="detailStatusText"/>
+            <ObjectAttribute title="Tipo" text="{detail>/tipo}"/>
+            <ObjectAttribute title="Criacao" text="{path:'detail>/dataCriacao', type:'sap.ui.model.type.DateTime', formatOptions:{style:'medium'}}"/>
+          </VBox>
+        </HBox>
+
+        <IconTabBar class="sapUiSmallMarginTop">
+          <items>
+            <IconTabFilter text="Quantidades" icon="sap-icon://business-objects-experience">
+              <HBox renderType="Bare" width="100%" alignItems="Center" wrap="Wrap" class="sapUiSmallMarginTop">
+                <VBox class="summaryBox qtyBox">
+                  <Label text="A Distribuir"/>
+                  <Input id="inpQtdDistribuir" value="{detail>/qtdDistribuir}" type="Number" width="10rem"/>
+                </VBox>
+                <VBox class="summaryBox qtyBox">
+                  <Label text="Quantidade Pedida"/>
+                  <Input value="{detail>/totalNaoTransferencias}" type="Number" width="10rem" editable="false"/>
+                </VBox>
+                <VBox class="summaryBox qtyBox">
+                  <Label text="Recebida (Total)"/>
+                  <Input value="{detail>/qtdRecebida}" type="Number" width="10rem" change=".onQtdRecebidaChange"/>
+                </VBox>
+              </HBox>
+            </IconTabFilter>
+
+            <IconTabFilter text="Distribuicao" icon="sap-icon://shipping-status">
+              <HBox renderType="Bare" width="100%" alignItems="Center" wrap="Wrap" class="sapUiSmallMarginTop">
+                <VBox width="18rem" class="fieldSpacing">
+                  <Label text="Estrategia de Distribuicao"/>
+                  <ComboBox width="100%" selectedKey="{detail>/estrategia}">
+                    <items>
+                      <core:Item key="PUSH_INV_ORDERS" text="Envio baseado na demanda"/>
+                      <core:Item key="PUSH_ONLY_INV" text="Enviar somente inventario"/>
+                      <core:Item key="PULL" text="Pull"/>
+                    </items>
+                  </ComboBox>
+                </VBox>
+                <VBox width="12rem" class="fieldSpacing">
+                  <Label text="Data de Alocacao"/>
+                  <DatePicker value="{detail>/dataAlocacao}" displayFormat="dd.MM.yyyy" width="100%"/>
+                </VBox>
+                <VBox width="18rem" class="fieldSpacing">
+                  <Label text="Recipient Determination"/>
+                  <ComboBox width="100%" selectedKey="{detail>/recipient}">
+                    <items>
+                      <core:Item key="OFFER" text="Offer, lanes/source list, cap(All)"/>
+                      <core:Item key="LANE" text="Lane only"/>
+                      <core:Item key="SOURCE" text="Source list only"/>
+                    </items>
+                  </ComboBox>
+                </VBox>
+              </HBox>
+            </IconTabFilter>
+
+            <IconTabFilter text="Resumo" icon="sap-icon://hint">
+              <VBox class="sapUiSmallMarginTop" width="100%">
+                <HBox wrap="Wrap" class="sapUiSmallMarginBottom">
+                  <ObjectAttribute title="Status" text="{detail>/status}" class="sapUiMediumMarginEnd"/>
+                  <ObjectAttribute title="Criacao" text="{path:'detail>/dataCriacao', type:'sap.ui.model.type.DateTime', formatOptions:{style:'medium'}}"/>
+                </HBox>
+
+                <Panel headerText="Resumo de Quantidades" backgroundDesign="Solid" class="summaryChartPanel">
+                  <content>
+                    <viz:VizFrame id="idVizFrame"
+                                  width="100%"
+                                  height="340px"
+                                  vizType="column"
+                                  uiConfig="{applicationSet:'fiori'}">
+                      <viz:dataset>
+                        <viz.data:FlattenedDataset data="{detail>/chartData}">
+                          <viz.data:dimensions>
+                            <viz.data:DimensionDefinition name="Pedido" value="{detail>pedidoId}"/>
+                          </viz.data:dimensions>
+                          <viz.data:measures>
+                            <viz.data:MeasureDefinition name="Qtd Pedida" value="{detail>qtdPedida}"/>
+                            <viz.data:MeasureDefinition name="Qtd Recebida" value="{detail>qtdRecebida}"/>
+                            <viz.data:MeasureDefinition name="Qtd Distribuida" value="{detail>qtdDistribuida}"/>
+                          </viz.data:measures>
+                        </viz.data:FlattenedDataset>
+                      </viz:dataset>
+                      <viz:feeds>
+                        <viz.feeds:FeedItem uid="valueAxis" type="Measure" values="Qtd Pedida,Qtd Recebida,Qtd Distribuida"/>
+                        <viz.feeds:FeedItem uid="categoryAxis" type="Dimension" values="Pedido"/>
+                      </viz:feeds>
+                    </viz:VizFrame>
+                  </content>
+                </Panel>
+              </VBox>
+            </IconTabFilter>
+          </items>
+        </IconTabBar>
+
+        <Table id="tblSubs"
+               class="sapUiMediumMarginTop"
+               growing="true"
+               showNoData="true"
+               noDataText="Sem pedidos subsequentes"
+               items="{ path: 'detail>/subsequentes' }">
+          <headerToolbar>
+            <Toolbar>
+              <Title text="Pedidos Subsequentes"/>
+              <ToolbarSpacer/>
+              <Text text="Qtd Pedida:"/>
+              <Text text="{detail>/totalNaoTransferencias}"/>
+              <ToolbarSeparator/>
+              <Text text="Qtd Distribuida:"/>
+              <Text text="{detail>/totalDistribuida}"/>
+            </Toolbar>
+          </headerToolbar>
+
+          <columns>
+            <Column width="12rem"><Text text="Pedido"/></Column>
+            <Column width="10rem"><Text text="Tipo"/></Column>
+            <Column width="12rem"><Text text="Loja/Deposito"/></Column>
+            <Column width="10rem"><Text text="Status"/></Column>
+            <Column hAlign="End"><Text text="Qtd Pedida"/></Column>
+            <Column hAlign="End"><Text text="Estoque"/></Column>
+            <Column hAlign="End"><Text text="Demanda (15d)"/></Column>
+            <Column hAlign="End"><Text text="Cobertura Atual"/></Column>
+            <Column hAlign="End"><Text text="Cobertura Futura"/></Column>
+            <Column hAlign="End"><Text text="Qtd Recebida"/></Column>
+            <Column hAlign="End"><Text text="Qtd Distribuida"/></Column>
+            <Column width="14rem"><Text text="Doc Relacionado"/></Column>
+          </columns>
+
+          <items>
+            <ColumnListItem type="Active" press=".onSubsequentePress">
+              <ObjectIdentifier title="{detail>pedidoId}" text="{detail>descricao}"/>
+              <Text text="{detail>tipo}"/>
+              <Text text="{detail>destino}"/>
+              <ObjectStatus text="{detail>status}" state="{ path: 'detail>status', formatter: '.fmtStatusState' }"/>
+              <Text text="{detail>qtd}"/>
+              <Text text="{detail>estoque}"/>
+              <Text text="{detail>demanda15}"/>
+              <Text text="{detail>coberturaAtual}"/>
+              <Text text="{detail>coberturaFutura}"/>
+              <Text text="{= ${detail>tipo} === 'Compra CD' ? ${detail>/qtdRecebida} : 0 }"/>
+              <Text text="{= ${detail>qtdDistribuida} ? ${detail>qtdDistribuida} : 0 }"/>
+              <Link text="{detail>docRelacionado}" href="{detail>docUrl}" target="_blank" visible="{= !!${detail>docUrl} }"/>
+            </ColumnListItem>
+          </items>
+        </Table>
+      </VBox>
+    </content>
+
+    <footer>
+      <Toolbar>
+        <Button icon="sap-icon://alert" press=".onOpenSupplierAlerts"/>
+        <ToolbarSpacer/>
+        <Button text="Gerar Pedido" type="Emphasized" press=".onOpenDeliveryDialog"/>
+        <Button text="Salvar Distribuicao" press=".onSaveDistribuicao"/>
+        <Button text="Distribuir" type="Accept" press=".onDistribuir"/>
+        <Button icon="sap-icon://ai" text="Sugerir" press=".onSuggestQuantities"/>
+        <Button icon="sap-icon://product" text="Itens PO" press=".onOpenDetailPo"/>
+        <Button icon="sap-icon://action" text="Abrir no SAP" press=".onOpenInSap"/>
+      </Toolbar>
+    </footer>
+  </Page>
+</mvc:View>
+
+
+
+

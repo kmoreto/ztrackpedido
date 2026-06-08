@@ -1,0 +1,85 @@
+<mvc:View
+  controllerName="trackpedido.controller.List"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:f="sap.f"
+  xmlns:form="sap.ui.layout.form"
+  xmlns:core="sap.ui.core">
+
+  <f:DynamicPage toggleHeaderOnTitleClick="false">
+    <f:title>
+      <f:DynamicPageTitle>
+        <f:heading>
+          <Title text="{i18n>list.title}"/>
+        </f:heading>
+      </f:DynamicPageTitle>
+    </f:title>
+
+    <f:header>
+      <f:DynamicPageHeader pinnable="true">
+        <form:SimpleForm editable="true" layout="ResponsiveGridLayout">
+          <form:content>
+            <Label text="Status"/>
+            <Select id="selStatus">
+              <items>
+                <core:Item key="" text="Todos"/>
+                <core:Item key="ABERTO" text="Aberto"/>
+                <core:Item key="LIBERADO" text="Liberado"/>
+                <core:Item key="ENTREGUE" text="Entregue"/>
+              </items>
+            </Select>
+
+            <Label text="Tipo"/>
+            <Select id="selTipo">
+              <items>
+                <core:Item key="" text="Todos"/>
+                <core:Item key="PO_CD" text="Compra p/ CD"/>
+                <core:Item key="PO_LOJA" text="Compra p/ Loja"/>
+              </items>
+            </Select>
+
+            <Label text="Data (Criação)"/>
+            <DateRangeSelection id="drsData"/>
+
+            <ToolbarSpacer/>
+            <Button text="{i18n>btn.apply}" type="Emphasized" press=".onApplyFilters"/>
+            <Button text="{i18n>btn.clear}" press=".onClearFilters"/>
+          </form:content>
+        </form:SimpleForm>
+      </f:DynamicPageHeader>
+    </f:header>
+
+    <f:content>
+     <Table
+  id="tblPedidos"
+  mode="SingleSelectMaster"
+  items="{ path: '/pedidosPrincipais', sorter: { path: 'dataCriacao', descending: true } }"
+  itemPress=".onItemPress">
+
+ <columns>
+          <Column width="12rem"><Text text="Pedido"/></Column>
+          <Column width="10rem"><Text text="Tipo"/></Column>
+          <Column width="10rem"><Text text="Fornecedor"/></Column>
+          <Column width="10rem"><Text text="Centro"/></Column>
+          <Column width="10rem"><Text text="Criação"/></Column>
+          <Column width="12rem"><Text text="Status"/></Column>
+          <Column hAlign="End" width="10rem"><Text text="# Subsequentes"/></Column>
+        </columns>
+
+
+<items>
+  <ColumnListItem type="Navigation">
+    <ObjectIdentifier title="{pedidoId}" text="{descricao}"/>
+    <Text text="{= ${tipo} === 'PO_CD' ? 'Compra p/ CD' : 'Compra p/ Loja'}"/>
+    <Text text="{fornecedor}"/>
+    <Text text="{centro}"/>
+    <ObjectAttribute text="{ path: 'dataCriacao', type: 'sap.ui.model.type.Date', formatOptions: { style: 'medium' } }"/>
+    <ObjectStatus text="{status}" state="{ path: 'status', formatter: '.fmtStatusState' }"/>
+    <ObjectNumber number="{subsequentes/length}"/>
+  </ColumnListItem>
+</items>
+</Table>
+
+    </f:content>
+  </f:DynamicPage>
+</mvc:View>

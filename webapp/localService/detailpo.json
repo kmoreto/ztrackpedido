@@ -1,0 +1,29 @@
+{
+  "detailPO": [
+    {
+      "pedidoId": "6100001235",
+      "items": [
+        { "produtoId": "MR313106", "produtoName": "Grape Tomato", "qtd": 25, "estoque": 5, "demanda15": 30 },
+        { "produtoId": "MR3131065", "produtoName": "Grape Gilbero", "qtd": 25, "estoque": 5, "demanda15": 30 }
+      ]
+    },
+    {
+      "pedidoId": "6100001236",
+      "items": [
+        { "produtoId": "MR313107", "produtoName": "Grape Tomato Organic", "qtd": 25, "estoque": 8, "demanda15": 40 }
+      ]
+    },
+    {
+      "pedidoId": "6100001237",
+      "items": [
+        { "produtoId": "MR313108", "produtoName": "Cherry Tomato", "qtd": 25, "estoque": 6, "demanda15": 20 }
+      ]
+    },
+    {
+      "pedidoId": "4500515037",
+      "items": [
+        { "produtoId": "MR314111", "produtoName": "2% Milk 1 Gallon", "qtd": 75, "estoque": 50, "demanda15": 150 }
+      ]
+    }
+  ]
+}

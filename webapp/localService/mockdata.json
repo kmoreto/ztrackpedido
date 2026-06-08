@@ -1,0 +1,98 @@
+{
+  "pedidosPrincipais": [
+    {
+      "pedidoId": "4500515038",
+      "descricao": "Compra p/ CD — Item Diversos",
+      "tipo": "PO_CD",
+      "fornecedor": "R10E",
+      "centro": "BP RETAIL",
+      "status": "ABERTO",
+      "dataCriacao": "2025-05-03T09:10:00Z",
+      "subsequentes": []
+    },
+    {
+      "pedidoId": "4500515037",
+      "descricao": "Compra p/ CD — MR-MD-FT1-ART1",
+      "tipo": "PO_CD",
+      "fornecedor": "R101",
+      "centro": "BP RETAIL",
+      "status": "LIBERADO",
+      "dataCriacao": "2024-04-29T12:55:31Z",
+      "qtdRecebida": 0,
+      "subsequentes": [
+        {
+          "pedidoId": "4500515037",
+          "descricao": "Compra Fornecedor  ",
+          "tipo": "Compra CD",
+          "destino": "Cd R101",
+          "status": "ABERTO",
+          "qtd": 75,
+          "estoque": 50,
+          "demanda15": 150,
+          "unid": "PEÇ",
+          "docRelacionado": "NFsadasddads",
+          "docUrl": "dassda"
+        },
+        {
+          "pedidoId": "6100001235",
+          "descricao": "Transf. p/ Loja 113",
+          "tipo": "Transferencia",
+          "destino": "Loja 113",
+          "status": "ABERTO",
+          "qtd": 25,
+          "estoque": 5,
+          "demanda15": 30,
+          "unid": "PEÇ",
+          "docRelacionado": "entrega ",
+          "docUrl": ""
+        },
+        {
+          "pedidoId": "6100001236",
+          "descricao": "Transf. p/ Loja 104",
+          "tipo": "Transferencia",
+          "destino": "Loja 104",
+          "status": "ABERTO",
+          "qtd": 25,
+          "estoque": 8,
+          "demanda15": 40,
+          "unid": "PEÇ",
+          "docRelacionado": "NF 231.445",
+          "docUrl": ""
+        },
+        {
+          "pedidoId": "6100001237",
+          "descricao": "Transf. p/ Loja 105",
+          "tipo": "Transferencia",
+          "destino": "Loja 105",
+          "status": "ABERTO",
+          "qtd": 25,
+          "estoque": 6,
+          "demanda15": 20,
+          "unid": "PEÇ",
+          "docRelacionado": "NF 231.445",
+          "docUrl": ""
+        }
+        ,
+        {
+          "pedidoId": "4600001237",
+          "descricao": "Entrega Direto Loja",
+          "tipo": "Entrega Direta Loja",
+          "destino": "Loja 105",
+          "status": "ABERTO",
+          "qtd": 25,
+          "estoque": 25,
+          "demanda15": 25,
+          "unid": "PEÇ",
+          "docRelacionado": "NF 231.445",
+          "docUrl": ""
+        }
+      ]
+    }
+  ],
+  "products": [
+    { "id": "MR313106", "name": "Grape Tomato", "unit": "KG", "price": 11.0 },
+    { "id": "MR313107", "name": "Grape Tomato Organic", "unit": "KG", "price": 12.5 },
+    { "id": "MR313108", "name": "Cherry Tomato", "unit": "EA", "price": 10.0 },
+    { "id": "MR314111", "name": "2% Milk 1 Gallon", "unit": "PC", "price": 5.5 }
+  ]
+}
